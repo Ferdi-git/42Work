@@ -10,94 +10,123 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stdarg.h>
 
 int ft_printf(const char *types, ...)
 {
     va_list args;
-    char *result;   
-    char *toAddStr;
+    int count;   
+    int i;
     int nbrElements;
 
-    //types = ft_cleanup(types);
-    //nbrElements = ???;
-    //result = malloc(therightamount);
-    va_start(args, nbrElements);     
-    for (int i = 0; i < nbrElements; i++)
+    count = 0;
+    i = 0;
+    nbrElements = countElements(types);
+    va_start(args, nbrElements);
+    while(types[i])
     {
-        if(types[i] == 's')
+        if(types[i]) != '%')
+            count += write(1, types[i], 1);
+        else
         {
-            // • %s Prints a string (as defined by the common C convention).
-            result += va_arg(args, char *);
+            i++;
+            count += ft_handleargs(types[i], &va_list);
         }
-        else if (types[i] == 'd')
-        {
-            // • %d Prints a decimal (base 10) number.
-            result += va_arg(args, float);
-        }
-        else if (types[i] == 'u')
-        {
-            // • %u Prints an unsigned decimal (base 10) number.
-            result += va_arg(args, unsigned int);
-        }
-        else if (types[i] == 'i')
-        {
-            // • %i Prints an integer in base 10.
-            result += va_arg(args, int);
-        }
-        else if (types[i] == 'c')
-        {
-            //• %c Prints a single character.
-            result += va_arg(args, char);
-        }
-        else if (types[i] == '%')
-        {
-            // • %% Prints a percent sign.
-            result += '%';
-        }
-        else if (types[i] == 'x')
-        {
-            // • %x Prints a number in hexadecimal (base 16) lowercase format.
-            result += hexToString(va_arg(args, int), 0);
-        }
-        else if (types[i] == 'X')
-        {
-           // • %X Prints a number in hexadecimal (base 16) uppercase format.
-            result += hexToString(va_arg(args, int), 1);
-        }
-        else if (types[i] == 'p')
-        {
-            // • %p The void * pointer argument has to be printed in hexadecimal format.
-            result += pointerToHex(va_arg(args, int), 1);
-        }
-
-
+        i++;
     }
-    va_end(args);   // Cleanup
+    va_end(args); // Cleanup
 
-    write(1, result, ft_strlen(result));
-    return 1;
+    return count;
 }
 
-
-#include <stdio.h>
-#include <stdarg.h>
-
-// Example: Sum of n integers
-int sum(int count, ...) {
-    va_list args;
-    int total = 0;
-
-    va_start(args, count);          // Initialize with 'count'
-    for (int i = 0; i < count; i++) {
-        total += va_arg(args, int); // Retrieve next int
+int ft_handleargs(char c, va_list *args)
+{
+    if(c == 's')
+    {
+        // • %s Prints a string (as defined by the common C convention).
+        char * str;
+        str =  va_arg(args, char *);
+        ft_putstr_fd(str,1);
+        return ft_strlen(str);
     }
-    va_end(args);                   // Cleanup
-
-    return total;
+    else if (c == 'd')
+    {
+        // • %d Prints a decimal (base 10) number.
+        result += va_arg(args, float);
+    }
+    else if (c == 'u')
+    {
+        // • %u Prints an unsigned decimal (base 10) number.
+        result += va_arg(args, unsigned int);
+    }
+    else if (c == 'i')
+    {
+        // • %i Prints an integer in base 10.
+        result += va_arg(args, int);
+    }
+    else if (c == 'c')
+    {
+        //• %c Prints a single character.
+        return write(1,&c,1);
+    }
+    else if (c == '%')
+    {
+        // • %% Prints a percent sign.
+        return write(1,"%",1);
+    }
+    else if (c == 'x')
+    {
+        // • %x Prints a number in hexadecimal (base 16) lowercase format.
+        return writenbr_base(va_arg(args, int), "0123456789abcdef");
+    }
+    else if (c == 'X')
+    {
+        // • %X Prints a number in hexadecimal (base 16) uppercase format.
+        return writenbr_base(va_arg(args, int), "0123456789ABCDEF");
+    }
+    else if (c == 'p')
+    {
+        // • %p The void * pointer argument has to be printed in hexadecimal format.
+        result += pointerToHex(va_arg(args, int), 1);
+    }
 }
 
-int main() {
-    printf("Sum: %d\n", sum(3, 10, 20, 30)); // Output: Sum: 60
-    return 0;
-}   
+int static countElements(const char *types)
+{
+    int i;
+    int count;
+
+    i = 0;
+    while(types[i])
+    {
+        if(types[i] == '%')
+        {
+            count++;
+            i++;
+        }  
+        i++;     
+    }
+    return (count);
+}
+
+int static writenbr_base(long nbr, char *base)
+{
+    int count;
+	unsigned int	first;
+
+	first = (nbr < 0);
+	if (first)
+	{
+		nbr *= -1;
+		write(1, "-", 1);
+        count ++;
+	}
+	while (nbr != 0)
+	{
+		write(1, base[nbr % size], 1);
+        count ++;
+		nbr /= size;
+	}
+	return (count);
+}
