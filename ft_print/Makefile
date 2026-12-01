@@ -6,14 +6,14 @@
 #    By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/17 11:26:51 by fmourett          #+#    #+#              #
-#    Updated: 2026/12/01 12:18:07 by fmourett         ###   ########.fr        #
+#    Updated: 2026/12/01 15:34:30 by fmourett         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SOURCES = ft_strlen.c ft_putstr_fd.c ft_printf.c
+SOURCES = ft_strlen.c ft_pointer_to_hex.c ft_putstr_fd.c ft_printf.c
 
 OBJECTS = $(SOURCES:.c=.o)
 
