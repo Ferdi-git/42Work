@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:07:14 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/01 15:35:39 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:31:31 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ int	ft_printf(const char *types, ...)
 	{
 		if (types[i] == '%')
 		{
-			if (types[i++] == '\0')
+			if (types[++i] == '\0')
 				return (va_end(args), -1);
 			count += ft_handleargs(types[i], &args);
 		}
