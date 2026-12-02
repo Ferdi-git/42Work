@@ -6,32 +6,96 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:41:19 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/02 11:17:06 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:33:37 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <string.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
-#define BUFFER_SIZE 10
+#define BUFFER_SIZE 5
+
+size_t	ft_strlen(const char *s)
+{
+	size_t	result;
+
+	result = 0;
+	while (s[result])
+	{
+		result++;
+	}
+	return (result);
+}
+
+char	*ft_strjoin(char const *s1, char const *s2)
+{
+	char	*new_string;
+	int		i;
+
+	new_string = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
+	if (new_string == NULL)
+		return (NULL);
+	i = 0;
+	while (s1[i])
+	{
+		new_string[i] = s1[i];
+		i++;
+	}
+	i = 0;
+	while (s2[i])
+	{
+		new_string[ft_strlen(s1) + i] = s2[i];
+		i++;
+	}
+	new_string[ft_strlen(s1) + i] = '\0';
+	return (new_string);
+}
 
 char	*get_next_line(int fd)
 {
 	static char	*line;
-	char		*buffer[BUFFER_SIZE + 1];
+	char		*buffer;
+	char		*result;
 	int			i;
-	char		c;
-	int			return_read;
+	int			k;
 
-	i = ft_strlen(line) + 1;
-	c = line[i];
-	while (1)
-	{
-		return_read = read(fd, &c, 1);
-		if (c == '\n' || return_read == -1)
-			break ;
-		line[i] = c;
+	i = 0;
+	buffer = malloc(BUFFER_SIZE + 1);
+	k = read(fd, buffer, BUFFER_SIZE);
+	if (k == -1 || k == 0)
+		return (NULL);
+	buffer[k] = '\0';
+	if (!line)
+		line = "";
+	line = ft_strjoin(line, buffer);
+	while (line[i] && line[i] != '\n')
 		i++;
+	result = malloc((i + 1) * sizeof(char));
+	k = 0;
+	while (line[k] && k < i)
+	{
+		result[k] = line[k];
+		k++;
 	}
-	line[i] = '\0';
-	ft_put_str(line);
+	return (result);
+}
+
+int	main(void)
+{
+	int		fd;
+	char	*line;
+
+	fd = open("test.txt", O_RDONLY);
+	if (fd < 0)
+		return (printf("open failed\n"), 1);
+	while ((line = get_next_line(fd)))
+	{
+		printf("[%s]", line);
+		free(line);
+	}
+	close(fd);
+	return (0);
 }
