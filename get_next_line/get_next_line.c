@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 10:41:19 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/03 11:58:51 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/03 14:01:00 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,14 @@
 char	*get_next_line(int fd)
 {
 	static char	*stored;
-	char		buffer[BUFFER_SIZE + 1];
+	char		*buffer;
 	char		*result;
-	char		*tmp;
 	int			read_result;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (buffer == NULL)
 		return (NULL);
 	read_result = BUFFER_SIZE;
 	while (!has_line(stored) && read_result > 0)
@@ -29,25 +31,27 @@ char	*get_next_line(int fd)
 		if (read_result == -1)
 		{
 			free(stored);
+			free(buffer);
 			stored = NULL;
 			return (NULL);
 		}
 		buffer[read_result] = '\0';
-		tmp = stored;
 		stored = ft_strjoin(stored, buffer);
-		free(tmp);
 		if (stored == NULL)
+		{
+			free(buffer);
 			return (NULL);
+		}
 	}
 	result = get_line(stored);
 	if (result == NULL)
 	{
 		free(stored);
+		free(buffer);
 		stored = NULL;
 		return (result);
 	}
-	tmp = stored;
 	stored = remove_line(stored);
-	free(tmp);
+	free(buffer);
 	return (result);
 }

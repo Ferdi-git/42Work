@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 11:20:14 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/03 11:50:12 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/03 14:01:00 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,10 @@ char	*remove_line(char *stored)
 		i++;
 	str = malloc((ft_strlen(stored) - i + 1) * sizeof(char));
 	if (str == NULL)
+	{
+		free(stored);
 		return (NULL);
+	}
 	k = 0;
 	while (stored[i + k])
 	{
@@ -89,7 +92,7 @@ char	*remove_line(char *stored)
 	return (str);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char *s1, char const *s2)
 {
 	char	*new_string;
 	int		lens1;
@@ -97,7 +100,10 @@ char	*ft_strjoin(char const *s1, char const *s2)
 
 	new_string = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (new_string == NULL)
+	{
+		free(s1);
 		return (NULL);
+	}
 	i = 0;
 	while (s1 && s1[i])
 	{
