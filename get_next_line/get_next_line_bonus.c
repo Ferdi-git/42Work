@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 10:41:19 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/07 10:36:25 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/07 10:40:58 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ static char	*remove_line(char *stored[], int fd)
 	return (str);
 }
 
-char	*read_to_stored(int fd, char *stored[])
+static char	*read_to_stored(int fd, char *stored[])
 {
 	char	*buffer;
 	int		read_result;
@@ -112,14 +112,14 @@ char	*get_next_line(int fd)
 	static char	*stored[MAX_FD];
 	char		*result;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd >= MAX_FD || fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	stored[fd] = read_to_stored(fd, stored);
-	result = get_line(stored, fd);
+	stored[fd] = read_to_stored(fd, stored[fd]);
+	result = get_line(stored[fd], fd);
 	if (result == NULL)
-		return (free_all(&stored, NULL, fd), NULL);
-	stored[fd] = remove_line(stored, fd);
-	if (stored == NULL)
+		return (free_all(&stored[fd], NULL, fd), NULL);
+	stored[fd] = remove_line(stored[fd], fd);
+	if (stored[fd] == NULL)
 		return (free(result), NULL);
 	return (result);
 }

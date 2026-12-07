@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 10:41:19 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/07 10:09:58 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/07 10:40:51 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ static char	*remove_line(char *stored)
 	return (str);
 }
 
-char	*read_to_stored(int fd, char *stored)
+static char	*read_to_stored(int fd, char *stored)
 {
 	char	*buffer;
 	int		read_result;
