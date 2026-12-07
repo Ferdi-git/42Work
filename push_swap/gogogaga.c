@@ -1,14 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   gogogaga.c                                        :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/07 11:12:44 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/07 12:11:35 by fmourett        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   gogogaga.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
+/*   Updated: 2026/12/07 14:27:42 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 void	push_swap(int *stack_a)
 {
@@ -24,36 +26,70 @@ int	get_size(int *stack)
 	return (i);
 }
 
-void	swap(int *stack)
+add_top_a(int value, stacks_s *stacks)
 {
-	int	temp;
-	int	stack_size;
-
-	stack_size = get_size(stack);
-	temp = stack[stack_size - 1];
-	stack[stack_size - 1] = stack[stack_size - 2];
-	stack[stack_size - 2] = stack[stack_size - 1];
+	int	size;
+	size = stacks->size_a;
+	stacks->stack_a[size - 1] = value;
 }
 
-void	swapswap(int *stack_a, int *stack_b)
+add_top_b(int value, stacks_s *stacks)
 {
-	swap(stack_a);
-	swap(stack_b);
+	int	size;
+	size = stacks->size_b;
+	stacks->stack_b[size - 1] = value;
+}
+add_bot_a(int value, stacks_s *stacks)
+{
+	add_top_a(value, stacks);
+	ra(stacks);
 }
 
-void	push(int *stack_a, int *stack_b)
+add_bot_b(int value, stacks_s *stacks)
 {
-	int	stack_a_size;
-
-	stack_a_size = get_size(stack_a);
-	add_top(stack_b, stack_a[stack_a_size - 1]);
-	rem_top(stack_a);
+	add_top_b(value, stacks);
+	rb(stacks);
 }
 
-void	rotate(void)
+rem_top_a(stacks_s *stacks)
 {
+	int	size;
+
+	size = stacks->size_a;
+	stacks->stack_a[size-1] = NULL;
+	ra(stacks);
+}
+
+rem_top_b(stacks_s *stacks)
+{
+	int	size;
+
+	size = stacks->size_b;
+	stacks->stack_b[size-1] = NULL;
+	rb(stacks);
+}
+
+rem_bot_a(stacks_s *stacks)
+{
+	stacks->stack_a[0] = NULL;
+	rra(stacks);
+}
+
+rem_bot_b(stacks_s *stacks)
+{
+	stacks->stack_b[0] = NULL;
+	rrb(stacks);
 }
 
 int	main(int argc, char *argv)
 {
+	stacks_s stacks;
+
+
+	//loop |
+	//     V
+	stacks->size_a = get_size(stacks.stack_a);
+	stacks->size_b = get_size(stacks.stack_b);
+	//DO ACTION 
+	return (0);
 }
