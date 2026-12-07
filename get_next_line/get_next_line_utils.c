@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 11:20:14 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/07 10:06:55 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/07 10:13:25 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ char	*ft_strjoin(char *s1, char const *s2)
 	return (new_string);
 }
 
-static char	*free_all(char **stored, char *buffer)
+char	*free_all(char **stored, char *buffer)
 {
 	free(*stored);
 	*stored = NULL;
