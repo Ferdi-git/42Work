@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 10:41:19 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/07 10:48:37 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/07 10:51:11 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,7 @@ char	*get_next_line(int fd)
 	result = get_line(stored[fd]);
 	if (result == NULL)
 		return (free_all(&stored[fd], NULL), NULL);
-	stored[fd] = remove_line(&stored[fd]);
+	stored[fd] = remove_line(stored[fd]);
 	if (stored[fd] == NULL)
 		return (free(result), NULL);
 	return (result);
