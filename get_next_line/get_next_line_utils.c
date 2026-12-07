@@ -6,13 +6,13 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 11:20:14 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/03 14:31:56 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/07 10:06:55 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static size_t	ft_strlen(const char *s)
+size_t	ft_strlen(const char *s)
 {
 	size_t	result;
 
@@ -32,17 +32,14 @@ char	*ft_strjoin(char *s1, char const *s2)
 
 	new_string = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (new_string == NULL)
-	{
-		free(s1);
-		return (NULL);
-	}
+		return (free(s1), NULL);
 	i = 0;
 	while (s1 && s1[i])
 	{
 		new_string[i] = s1[i];
 		i++;
 	}
-	lens1 = ft_strlen(s1);
+	lens1 = i;
 	i = 0;
 	while (s2 && s2[i])
 	{
@@ -52,4 +49,12 @@ char	*ft_strjoin(char *s1, char const *s2)
 	new_string[lens1 + i] = '\0';
 	free(s1);
 	return (new_string);
+}
+
+static char	*free_all(char **stored, char *buffer)
+{
+	free(*stored);
+	*stored = NULL;
+	free(buffer);
+	return (NULL);
 }

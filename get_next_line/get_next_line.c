@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 10:41:19 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/03 14:31:53 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/07 10:09:58 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,43 +81,45 @@ static char	*remove_line(char *stored)
 	return (str);
 }
 
-static char	*free_all(char **stored, char *buffer)
+char	*read_to_stored(int fd, char *stored)
 {
-	free(*stored);
-	*stored = NULL;
-	free(buffer);
-	return (NULL);
-}
+	char	*buffer;
+	int		read_result;
 
-char	*get_next_line(int fd)
-{
-	static char	*stored;
-	char		*buffer;
-	char		*result;
-	int			read_result;
-
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
+	read_result = 1;
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (buffer == NULL)
-		return (free(stored), stored = NULL, NULL);
-	read_result = BUFFER_SIZE;
+	{
+		free(stored);
+		return (NULL);
+	}
 	while (!has_line(stored) && read_result > 0)
 	{
 		read_result = read(fd, buffer, BUFFER_SIZE);
 		if (read_result == -1)
-			return (free_all(&stored, buffer));
+			return (free_all(&stored, buffer), NULL);
 		buffer[read_result] = '\0';
 		stored = ft_strjoin(stored, buffer);
 		if (stored == NULL)
 			return (free(buffer), NULL);
 	}
+	free(buffer);
+	return (stored);
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*stored;
+	char		*result;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	stored = read_to_stored(fd, stored);
 	result = get_line(stored);
 	if (result == NULL)
-		return (free_all(&stored, buffer));
+		return (free_all(&stored, NULL), NULL);
 	stored = remove_line(stored);
 	if (stored == NULL)
-		return (free(result), free(buffer), NULL);
-	free(buffer);
+		return (free(result), NULL);
 	return (result);
 }
