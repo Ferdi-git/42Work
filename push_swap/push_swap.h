@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/07 14:32:04 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:16:19 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,5 +48,6 @@ void rem_top_a(stacks_s *stacks);
 void rem_top_b(stacks_s *stacks);
 void rem_bot_a(stacks_s *stacks);
 void rem_bot_b(stacks_s *stacks);
+void    ft_putstr_fd(char *s, int fd);
 
 #endif
