@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/07 16:16:18 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:48:22 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,18 @@ void rem_bot_b(stacks_s *stacks)
 	rrb(stacks);
 }
 
+void slide_to_a(stacks_s *stacks)
+{
+	while(stacks->stack_b[0])
+		pa(stacks);
+}
+
+void slide_to_b(stacks_s *stacks)
+{
+	while(stacks->stack_a[0])
+		pb(stacks);
+}
+
 void	push_swap(int *stack_a)
 {
 	
@@ -108,8 +120,8 @@ int	main(int argc, char *argv)
 	
 	//loop |
 	//     V
-	stacks->size_a = get_size(stacks.stack_a);
-	stacks->size_b = get_size(stacks.stack_b);
+	stacks.size_a = get_size(stacks.stack_a);
+	stacks.size_b = get_size(stacks.stack_b);
 	//DO ACTION 
 	return (0);
 }
