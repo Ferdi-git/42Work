@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 10:41:19 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/07 10:40:59 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/07 10:47:30 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,6 @@
 char	*ft_strjoin(char *s1, char const *s2);
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *s);
-char	*free_all(char **stored, char *buffer, int fd);
+char	*free_all(char **stored, char *buffer);
 
 #endif
