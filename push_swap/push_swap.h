@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/07 13:36:58 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:32:04 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,29 @@ typedef struct info_stacks
     int *stack_b[4096];
     int size_a;
     int size_b;
-} stacks_s
+} stacks_s ;
+
+void	sa(stacks_s *stacks);
+void	sb(stacks_s *stacks);
+void	ss(stacks_s *stacks);
+void	pa(stacks_s *stacks);
+void	pb(stacks_s *stacks);
+void	ra(stacks_s *stacks);
+void	rb(stacks_s *stacks);
+void	rr(stacks_s *stacks);
+void	rra(stacks_s *stacks);
+void	rrb(stacks_s *stacks);
+void	rrr(stacks_s *stacks);
+
+
+int	get_size(int *stack);
+void add_top_a(int value, stacks_s *stacks);
+void add_top_b(int value, stacks_s *stacks);
+void add_bot_a(int value, stacks_s *stacks);
+void add_bot_b(int value, stacks_s *stacks);
+void rem_top_a(stacks_s *stacks);
+void rem_top_b(stacks_s *stacks);
+void rem_bot_a(stacks_s *stacks);
+void rem_bot_b(stacks_s *stacks);
 
 #endif
