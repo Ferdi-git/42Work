@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   base_functions.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:24:39 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/07 16:16:13 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:16:45 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,11 +77,11 @@ void	ra(stacks_s *stacks)
 	int	first;
 	int	stack_index;
 
-	stack_index = stacks->stack_a - 1;
+	stack_index = stacks->size_a - 1;
 	first = stacks->stack_a[stack_index];
 	while (stack_index > 0)
 	{
-		stacks->stack_a[stack_index] == stacks->stack_a[stack_index - 1];
+		stacks->stack_a[stack_index] = stacks->stack_a[stack_index - 1];
 		stack_index--;
 	}
 	stacks->stack_a[0] = first;

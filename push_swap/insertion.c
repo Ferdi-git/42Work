@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:38:39 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 17:53:44 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/09 11:58:15 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	ft_findsmallest(stacks_s * sa)
 		ra(sa);
 }
 
-void	ft_insertionsort(stacks_s * sa)
+void	ft_insertionsort(stacks_s *sa)
 {
 	while (sa->stack_a[0] != NULL)
 	{

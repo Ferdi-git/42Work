@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/07 16:48:44 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/09 11:45:13 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ int	get_size(int *stack);
 
 typedef struct info_stacks
 {
-    int *stack_a[4096];
-    int *stack_b[4096];
+    int stack_a[4096];
+    int stack_b[4096];
     int size_a;
     int size_b;
 } stacks_s ;
