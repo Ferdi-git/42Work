@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   base_functions.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:24:39 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/09 12:16:45 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:13:55 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sa(stacks_s *stacks)
+void	sa(stacks_s * stacks)
 {
 	int	*stack_a;
 	int	temp;
@@ -21,14 +21,14 @@ void	sa(stacks_s *stacks)
 	size = stacks->size_a;
 	stack_a = stacks->stack_a;
 	temp = stack_a[size - 1];
-	if(size < 2)
-		return;
+	if (size < 2)
+		return ;
 	stack_a[size - 1] = stack_a[size - 2];
 	stack_a[size - 2] = temp;
-    ft_putstr_fd("sa\n", 1);
+	ft_putstr_fd("sa\n", 1);
 }
 
-void	sb(stacks_s *stacks)
+void	sb(stacks_s * stacks)
 {
 	int	*stack_b;
 	int	temp;
@@ -37,42 +37,41 @@ void	sb(stacks_s *stacks)
 	size = stacks->size_b;
 	stack_b = stacks->stack_b;
 	temp = stack_b[size - 1];
-	if(size < 2)
-		return;
+	if (size < 2)
+		return ;
 	stack_b[size - 1] = stack_b[size - 2];
 	stack_b[size - 2] = temp;
-	    ft_putstr_fd("sb\n", 1);
+	ft_putstr_fd("sb\n", 1);
 }
 
-
-void	ss(stacks_s *stacks)
+void	ss(stacks_s * stacks)
 {
 	sa(stacks);
 	sb(stacks);
-    ft_putstr_fd("ss\n", 1);
+	ft_putstr_fd("ss\n", 1);
 }
 
-void	pb(stacks_s *stacks)
+void	pb(stacks_s * stacks)
 {
 	int	stack_a_size;
 
 	stack_a_size = stacks->size_a;
 	add_top(stacks->stack_a[stack_a_size - 1], stacks->stack_b);
 	rem_top(stacks->stack_a);
-    ft_putstr_fd("pb\n", 1);
+	ft_putstr_fd("pb\n", 1);
 }
 
-void	pa(stacks_s *stacks)
+void	pa(stacks_s * stacks)
 {
 	int	stack_b_size;
 
 	stack_b_size = stacks->size_b;
 	add_top(stacks->stack_b[stack_b_size - 1], stacks->stack_a);
 	rem_top(stacks->stack_b);
-    ft_putstr_fd("pa\n", 1);
+	ft_putstr_fd("pa\n", 1);
 }
 
-void	ra(stacks_s *stacks)
+void	ra(stacks_s * stacks)
 {
 	int	first;
 	int	stack_index;
@@ -85,10 +84,10 @@ void	ra(stacks_s *stacks)
 		stack_index--;
 	}
 	stacks->stack_a[0] = first;
-    ft_putstr_fd("ra\n", 1);
+	ft_putstr_fd("ra\n", 1);
 }
 
-void	rb(stacks_s *stacks)
+void	rb(stacks_s * stacks)
 {
 	int	first;
 	int	stack_index;
@@ -101,17 +100,17 @@ void	rb(stacks_s *stacks)
 		stack_index--;
 	}
 	stacks->stack_b[0] = first;
-    ft_putstr_fd("rb\n", 1);
+	ft_putstr_fd("rb\n", 1);
 }
 
-void	rr(stacks_s *stacks)
+void	rr(stacks_s * stacks)
 {
 	ra(stacks);
 	rb(stacks);
-    ft_putstr_fd("rr\n", 1);
+	ft_putstr_fd("rr\n", 1);
 }
 
-void	rra(stacks_s *stacks)
+void	rra(stacks_s * stacks)
 {
 	int	last;
 	int	stack_index;
@@ -124,10 +123,10 @@ void	rra(stacks_s *stacks)
 		stack_index++;
 	}
 	stacks->stack_a[stack_index] = last;
-    ft_putstr_fd("rra\n", 1);
+	ft_putstr_fd("rra\n", 1);
 }
 
-void	rrb(stacks_s *stacks)
+void	rrb(stacks_s * stacks)
 {
 	int	last;
 	int	stack_index;
@@ -140,12 +139,12 @@ void	rrb(stacks_s *stacks)
 		stack_index++;
 	}
 	stacks->stack_b[stack_index] = last;
-    ft_putstr_fd("rrb\n", 1);
+	ft_putstr_fd("rrb\n", 1);
 }
 
-void	rrr(stacks_s *stacks)
+void	rrr(stacks_s * stacks)
 {
 	rra(stacks);
 	rrb(stacks);
-    ft_putstr_fd("rrr\n", 1);
+	ft_putstr_fd("rrr\n", 1);
 }
