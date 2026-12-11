@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   gogogaga.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/07 16:48:22 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:44:30 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,16 +42,14 @@ void	ft_putstr_fd(char *s, int fd)
 
 void add_top_a(int value, stacks_s *stacks)
 {
-	int	size;
-	size = stacks->size_a;
-	stacks->stack_a[size - 1] = value;
+	stacks->stack_a[stacks->size_a] = value;
+	stacks->size_a++;
 }
 
 void add_top_b(int value, stacks_s *stacks)
 {
-	int	size;
-	size = stacks->size_b;
-	stacks->stack_b[size - 1] = value;
+	stacks->stack_b[stacks->size_b] = value;
+	stacks->size_b++;
 }
 void add_bot_a(int value, stacks_s *stacks)
 {
@@ -67,43 +65,37 @@ void add_bot_b(int value, stacks_s *stacks)
 
 void rem_top_a(stacks_s *stacks)
 {
-	int	size;
-
-	size = stacks->size_a;
-	stacks->stack_a[size-1] = NULL;
-	ra(stacks);
+	stacks->stack_a[stacks->size_a - 1] = 0;
+	stacks->size_a--;
 }
 
 void rem_top_b(stacks_s *stacks)
 {
-	int	size;
-
-	size = stacks->size_b;
-	stacks->stack_b[size-1] = NULL;
-	rb(stacks);
+	stacks->stack_b[stacks->size_b - 1] = 0;
+	stacks->size_b--;
 }
 
 void rem_bot_a(stacks_s *stacks)
 {
-	stacks->stack_a[0] = NULL;
+	stacks->stack_a[0] = 0;
 	rra(stacks);
 }
 
 void rem_bot_b(stacks_s *stacks)
 {
-	stacks->stack_b[0] = NULL;
+	stacks->stack_b[0] = 0;
 	rrb(stacks);
 }
 
 void slide_to_a(stacks_s *stacks)
 {
-	while(stacks->stack_b[0])
+	while(stacks->size_a != 0)
 		pa(stacks);
 }
 
 void slide_to_b(stacks_s *stacks)
 {
-	while(stacks->stack_a[0])
+	while(stacks->size_b != 0)
 		pb(stacks);
 }
 
