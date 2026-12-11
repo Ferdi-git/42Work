@@ -23,7 +23,10 @@ int ft_compute_disorder(stacks_s *sa)
     }
     return ((mistakes * 100)/total_pairs);
 }
-
+//comment choisir quel fonction 
+// Low disorder: si c'est en dessous de 20(exclus)
+//Medium disorder : si c'est entre 20 et 50(exclus)
+//High disorder : si c'est au dessus de 50
 
 // int main(void)
 // {
