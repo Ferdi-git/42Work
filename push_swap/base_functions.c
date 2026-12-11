@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   base_functions.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:24:39 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/11 13:01:08 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/11 13:23:22 by ltalpain         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,24 +63,26 @@ void	ra(stacks_s *stacks)
 	i = stacks->size_a - 1;
 	while (i > 0)
 	{
-		
+		stacks->stack_a[i] = stacks->stack_a[i - 1];
+		i--;
 	}
+	stacks->stack_a[0] = temp;
     ft_putstr_fd("ra\n", 1);
 }
 
 void	rb(stacks_s *stacks)
 {
-	int	first;
-	int	stack_index;
+	int	temp;
+	int	i;
 
-	stack_index = stacks->stack_b - 1;
-	first = stacks->stack_b[stack_index];
-	while (stack_index > 0)
+	temp = stacks->stack_b[stacks->size_b - 1];
+	i = stacks->size_b - 1;
+	while (i > 0)
 	{
-		stacks->stack_b[stack_index] == stacks->stack_b[stack_index - 1];
-		stack_index--;
+		stacks->stack_b[i] = stacks->stack_b[i - 1];
+		i--;
 	}
-	stacks->stack_b[0] = first;
+	stacks->stack_b[0] = temp;
     ft_putstr_fd("rb\n", 1);
 }
 
