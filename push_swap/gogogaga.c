@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   gogogaga.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/09 14:44:30 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:17:50 by ltalpain         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,16 +104,16 @@ void	push_swap(int *stack_a)
 	
 }
 
-int	main(int argc, char *argv)
-{
-	stacks_s stacks;
+// int	main(int argc, char *argv)
+// {
+// 	stacks_s stacks;
 
-	//PARSE ARGV
+// 	//PARSE ARGV
 	
-	//loop |
-	//     V
-	stacks.size_a = get_size(stacks.stack_a);
-	stacks.size_b = get_size(stacks.stack_b);
-	//DO ACTION 
-	return (0);
-}
+// 	//loop |
+// 	//     V
+// 	stacks.size_a = get_size(stacks.stack_a);
+// 	stacks.size_b = get_size(stacks.stack_b);
+// 	//DO ACTION 
+// 	return (0);
+// }

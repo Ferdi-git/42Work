@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:24:39 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/11 13:23:22 by ltalpain         ###   ########lyon.fr   */
+/*   Updated: 2026/12/11 14:24:02 by ltalpain         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,15 +42,15 @@ void	ss(stacks_s *stacks)
 
 void	pb(stacks_s *stacks)
 {
-	add_top(stacks->stack_a[stacks->size_a - 1], stacks->stack_b);
-	rem_top(stacks->stack_a);
+	add_top_b(stacks->stack_a[stacks->size_a - 1], stacks);
+	rem_top_a(stacks);
     ft_putstr_fd("pb\n", 1);
 }
 
 void	pa(stacks_s *stacks)
 {
-	add_top(stacks->stack_b[stacks->size_b - 1], stacks->stack_a);
-	rem_top(stacks->stack_b);
+	add_top_a(stacks->stack_b[stacks->size_b - 1], stacks);
+	rem_top_b(stacks);
     ft_putstr_fd("pa\n", 1);
 }
 
@@ -100,9 +100,9 @@ void	rra(stacks_s *stacks)
 
 	stack_index = 0;
 	last = stacks->stack_a[0];
-	while (stack_index < stacks->stack_a - 1)
+	while (stack_index < stacks->size_a - 1)
 	{
-		stacks->stack_a[stack_index] == stacks->stack_a[stack_index + 1];
+		stacks->stack_a[stack_index] = stacks->stack_a[stack_index + 1];
 		stack_index++;
 	}
 	stacks->stack_a[stack_index] = last;
@@ -116,9 +116,9 @@ void	rrb(stacks_s *stacks)
 
 	stack_index = 0;
 	last = stacks->stack_b[0];
-	while (stack_index < stacks->stack_b - 1)
+	while (stack_index < stacks->size_b - 1)
 	{
-		stacks->stack_b[stack_index] == stacks->stack_b[stack_index + 1];
+		stacks->stack_b[stack_index] = stacks->stack_b[stack_index + 1];
 		stack_index++;
 	}
 	stacks->stack_b[stack_index] = last;
