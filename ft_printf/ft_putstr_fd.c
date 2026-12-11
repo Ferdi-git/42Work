@@ -6,13 +6,13 @@
 /*   By: fmourett <fmourett@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/01 15:34:05 by fmourett         #+#    #+#              */
-/*   Updated: 2026/12/01 15:34:07 by fmourett        ###   ########.fr        */
+/*   Updated: 2026/12/10 11:19:15 by fmourett        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	ft_putstr_fd(char *s, int fd)
+int	ft_putstr_fd(char *s, int fd)
 {
-	write(fd, s, ft_strlen(s));
+	return (write(fd, s, ft_strlen(s)));
 }

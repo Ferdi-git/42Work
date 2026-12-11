@@ -6,79 +6,95 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:32:34 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/09 12:26:15 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:14:26 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// #include "push_swap.h"
+#include "push_swap.h"
 
+int	getnbdigit(stacks_s * stacks)
+{
+	int	*st_a;
+	int	size;
+	int	biggest;
+	int	divisor;
+	int	i;
 
-// int getnbdigit(stacks_s *stacks)
-// {
-//  return 0;
-// }
+	divisor = 1;
+	st_a = stacks->stack_a;
+	size = stacks->size_a;
+	biggest = st_a[0];
+	i = 0;
+	while (i < size)
+	{
+		if (st_a[i] > biggest)
+			biggest = st_a[i];
+		i++;
+	}
+	i = 0;
+	while (divisor <= biggest)
+	{
+		divisor = divisor * 2;
+		i++;
+	}
+	return (i);
+}
 
-// int get_digit(int   nb, int conv_digit)
-// {
-//     nb = nb % conv_digit;
-//     conv_digit = conv_digit/10;
-//     if(conv_digit != 0)
-//         nb = nb / conv_digit;
-//     return nb;
-// }
+int	get_digit(int nb, int conv_digit)
+{
+	int	divisor;
+	int	i;
 
-// void radix_single_sort(stacks_s *stacks, int conv_digit)
-// {
-//     int *st_a;
-//     int i;
+	i = 0;
+	divisor = 1;
+	while (i < conv_digit)
+	{
+		divisor *= 2;
+		i++;
+	}
+	return ((nb / divisor) % 2);
+}
 
-//     st_a = stacks->stack_a;
-//     i = 0;
-//     while(i < stacks->size_a)
-//     {
-//         while(st_a[0])
-//         {
-//             if(get_digit(st_a[get_size(st_a)-1] ,conv_digit) == 1)
-//             {
-//                 pb(stacks);
-//             }
-//             else
-//             {
-//                 ra(stacks);
+void	radix_single_sort(stacks_s * stacks, int conv_digit)
+{
+	int	*st_a;
+	int	i;
+	int	size;
 
-//             }
-//             pb(stacks);
-//         }
-//     }
-// }
+	st_a = stacks->stack_a;
+	size = stacks->size_a;
+	i = 0;
+	while (i < size)
+	{
+		if (get_digit(st_a[get_size(st_a) - 1], conv_digit) == 1)
+		{
+			ra(stacks);
+		}
+		else
+		{
+			pb(stacks);
+		}
+		i++;
+	}
+	slide_to_a(stacks);
+}
 
-// void    radix_sort(stacks_s *stacks)
-// {
-//     int nb_digit;
-//     int current_conv_digit;
-//     int i;
+void	radix_sort(stacks_s * stacks)
+{
+	int	nb_digit;
+	int	i;
 
-//     i = 0;
-//     nb_digit = getnbdigit(stacks);
-
-//     while(i < nb_digit)
-//     {
-//         radix_single_sort(stacks, i);
-//         i++;
-//     }
-
-// }
+	i = 0;
+	nb_digit = getnbdigit(stacks);
+	while (i < nb_digit)
+	{
+		radix_single_sort(stacks, i);
+		i++;
+	}
+}
 
 #include <stdio.h>
 
-int main()
+int	main(void)
 {
-    int nb = 999999999;
-    int divisor = 1;
-
-    while (divisor < nb)
-    {
-        printf("divisor %d -> %d\n", divisor, (nb / divisor) % 2);
-        divisor = divisor * 2;
-    }
 }

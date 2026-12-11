@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   tester_insertion.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 11:14:28 by fmourett          #+#    #+#             */
+/*   Updated: 2026/12/11 11:14:28 by fmourett         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include <stdio.h>
 #include <string.h>
 
-void	ft_insertionsort(stacks_s *sa);
+void	ft_insertionsort(stacks_s * sa);
 
 static void	print_stack(const char *name, int *st, int size)
 {
@@ -15,7 +27,7 @@ static void	print_stack(const char *name, int *st, int size)
 	fprintf(stderr, "\n");
 }
 
-static const char	*check_sorted(stacks_s *sa, int n)
+static const char	*check_sorted(stacks_s * sa, int n)
 {
 	int	i;
 	int	asc;
