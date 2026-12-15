@@ -65,5 +65,6 @@ int isint(char *str)
 
 int isvalid(char *str)
 {
+    (void)str;
     return (0);
 }
