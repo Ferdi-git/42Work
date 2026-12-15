@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 17:10:44 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:12:08 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,13 +153,12 @@ int	main(int argc, char **argv)
     init_var(&stacks);
 
     if(stacks.complexity == 4)
-    stacks.complexity = get_adaptive_complex(&stacks);
+        stacks.complexity = get_adaptive_complex(&stacks);
 
     sort_funct = get_comp_funct(&stacks);
     sort_funct(&stacks);
 
     if(stacks.benchmode == 1)
         benchmark_print(&stacks);
-
-	return (0);
+    return (0);
 }

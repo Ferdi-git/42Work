@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 17:07:54 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:11:37 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ typedef struct info_stacks
 	int	complexity;
 	int	disorder;
 	int	benchmode;
-	int *ops[12];
+	int ops[12];
 }	stacks_s;
 
 typedef void (*t_sort)(stacks_s *);
