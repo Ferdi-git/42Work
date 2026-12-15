@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:16:23 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:24:15 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int    parse(char **argv, stacks_s *stacks)
     int c;
 
     c = 0;
-    i = 0;
+    i = 1;
     while(argv[i])
     {
         c = stacks->complexity;
