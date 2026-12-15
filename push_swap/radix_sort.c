@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:32:34 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/11 11:14:26 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:13:25 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	radix_single_sort(stacks_s * stacks, int conv_digit)
 	slide_to_a(stacks);
 }
 
-void	radix_sort(stacks_s * stacks)
+void	ft_radix_sort(stacks_s * stacks)
 {
 	int	nb_digit;
 	int	i;
@@ -91,10 +91,4 @@ void	radix_sort(stacks_s * stacks)
 		radix_single_sort(stacks, i);
 		i++;
 	}
-}
-
-#include <stdio.h>
-
-int	main(void)
-{
 }
