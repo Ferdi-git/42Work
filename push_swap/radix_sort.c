@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:32:34 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 15:34:31 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:22:39 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	radix_single_sort(stacks_s * stacks, int conv_digit)
 	i = 0;
 	while (i < size)
 	{
-		if (get_digit(st_a[get_size(st_a) - 1], conv_digit) == 1)
+		if (get_digit(st_a[stacks->size_a - 1], conv_digit) == 1)
 		{
 			ra(stacks);
 		}

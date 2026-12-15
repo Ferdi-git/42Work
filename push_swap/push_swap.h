@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:04:52 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:23:00 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 #include <unistd.h>
+#include <stdarg.h>
 
 typedef struct info_stacks
 {
@@ -39,6 +40,11 @@ int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size);
 int get_adaptive_complex(stacks_s *sa);
 int ft_compute_disorder(stacks_s *sa);
 void benchmark_print(stacks_s *stacks);
+size_t	ft_strlen(const char *s);
+int		ft_putstr_fd(char *s, int fd);
+int		writenbr_base(unsigned long nbr, char *base);
+
+
 
 void	sa(stacks_s * stacks);
 void	sb(stacks_s * stacks);
@@ -61,7 +67,6 @@ void	rem_top_a(stacks_s * stacks);
 void	rem_top_b(stacks_s * stacks);
 void	rem_bot_a(stacks_s * stacks);
 void	rem_bot_b(stacks_s * stacks);
-void	ft_putstr_fd(char *s, int fd);
 void	slide_to_a(stacks_s * stacks);
 
 

@@ -6,11 +6,11 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:07:14 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 15:39:33 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:22:11 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "push_swap.h"
 #define BASE10 "0123456789"
 #define BASEHEX "0123456789abcdef"
 

@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:10:49 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:21:50 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 // 	return (i);
 // }
 
-static size_t	ft_strlen(const char *s)
+size_t	ft_strlen(const char *s)
 {
 	size_t	result;
 
@@ -76,9 +76,9 @@ void benchmark_print(stacks_s *stacks)
 	}
 }
 
-void	ft_putstr_fd(char *s, int fd)
+int	ft_putstr_fd(char *s, int fd)
 {
-	write(fd, s, ft_strlen(s));
+	return write(fd, s, ft_strlen(s));
 }
 
 

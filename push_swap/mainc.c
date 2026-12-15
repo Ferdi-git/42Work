@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:14:17 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:16:23 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,10 @@ int is_get_flag(char * str, stacks_s *stacks)
         return 1;
     }
     if(ft_memcmp(str, "--adaptive", 10) == 0)
+    {
         stacks->complexity = 4;
         return 5;
+    }
     if(ft_memcmp(str, "--bench", 8) == 0)
     {
         stacks->benchmode = 1;
