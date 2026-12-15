@@ -24,7 +24,7 @@ int ft_compute_disorder(stacks_s *sa)
     return ((mistakes * 100)/total_pairs);
 }
 
-int get_adaptive_conplex(stacks_s *sa)
+int get_adaptive_complex(stacks_s *sa)
 {
     int comp;
 

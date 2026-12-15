@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 12:16:07 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:42:10 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 #include <unistd.h>
 
 int	get_size(int *stack);
+int get_index_ops(char* str,stacks_s * stack);
+int	ft_printf(const char *types, ...);
 
 typedef struct info_stacks
 {
@@ -25,8 +27,13 @@ typedef struct info_stacks
 	int	size_a;
 	int	size_b;
 	int	complexity;
+	int	disorder;
 	int	benchmode;
+	int	total_ops;
+	int	*nb_ops[11];
+	char *nom_ops[11];
 }	stacks_s;
+
 
 void	sa(stacks_s * stacks);
 void	sb(stacks_s * stacks);

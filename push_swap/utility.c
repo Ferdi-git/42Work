@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   gogogaga.c                                         :+:      :+:    :+:   */
+/*   utility.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 11:22:05 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:49:36 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,30 @@ static size_t	ft_strlen(const char *s)
 		result++;
 	}
 	return (result);
+}
+
+void benchmark_print(stacks_s *stacks)
+{
+	int	i;
+
+	i = 0;
+	ft_printf("[bench] disorder:  %i\n", stacks->disorder);
+	ft_printf("[bench] strategy:  %i\n", stacks->disorder);
+	ft_printf("[bench] total_ops:  %i\n", stacks->total_ops);
+	ft_printf("[bench]");
+	
+	while(i < 5)
+	{
+		ft_printf(" %s:  %i", stacks->nom_ops[i], stacks->nb_ops[i]);
+		i ++;
+	}
+
+	ft_printf("\n[bench]");
+	while(i < 11)
+	{
+		ft_printf(" %s:  %i", stacks->nom_ops[i], stacks->nb_ops[i]);
+		i ++;
+	}
 }
 
 void	ft_putstr_fd(char *s, int fd)
