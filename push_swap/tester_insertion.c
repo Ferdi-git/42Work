@@ -58,9 +58,6 @@ static void	print_stack(const char *name, int *st, int size)
 		fprintf(stderr, " %d", st[i--]);
 	fprintf(stderr, "\n");
 }
-
-/* a doit contenir les memes valeurs, le plus petit au SOMMET (index n-1),
-   et b doit etre vide. */
 static int	is_ok(int *vals, int n)
 {
 	int	sorted[4096];

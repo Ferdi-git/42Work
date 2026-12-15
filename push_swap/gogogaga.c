@@ -3,24 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   gogogaga.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/11 14:17:50 by ltalpain         ###   ########lyon.fr   */
+/*   Updated: 2026/12/15 11:22:05 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	get_size(int *stack)
-{
-	int	i;
+// int	get_size(int *stack)
+// {
+// 	int	i;
 
-	i = 0;
-	while (stack[i])
-		i++;
-	return (i);
-}
+// 	i = 0;
+// 	while (stack[i])
+// 		i++;
+// 	return (i);
+// }
 
 static size_t	ft_strlen(const char *s)
 {
@@ -89,13 +89,13 @@ void rem_bot_b(stacks_s *stacks)
 
 void slide_to_a(stacks_s *stacks)
 {
-	while(stacks->size_a != 0)
+	while(stacks->size_b != 0)
 		pa(stacks);
 }
 
 void slide_to_b(stacks_s *stacks)
 {
-	while(stacks->size_b != 0)
+	while(stacks->size_a != 0)
 		pb(stacks);
 }
 

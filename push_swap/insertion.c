@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:38:39 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 11:05:15 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:26:32 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@ void	ft_findsmallest(stacks_s * sa)
 	int	i;
 	int	size;
 
-	size = get_size(sa->stack_a);
+	size = sa->size_a;
 	small = sa->stack_a[size - 1];
 	i = 0;
 	while (i < size)
 	{
-		if (sa->stack_a[size - i] < small)
-			small = sa->stack_a[size - i];
+		if (sa->stack_a[size - 1 - i] < small)
+			small = sa->stack_a[size - 1 - i];
 		i++;
 	}
 	while (small != sa->stack_a[size - 1])
