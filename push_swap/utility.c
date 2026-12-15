@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 15:49:36 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:59:56 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,24 @@ static size_t	ft_strlen(const char *s)
 		result++;
 	}
 	return (result);
+}
+
+int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size)
+{
+	size_t			i;
+	unsigned char	*p1;
+	unsigned char	*p2;
+
+	p1 = (unsigned char *) pointer1;
+	p2 = (unsigned char *) pointer2;
+	i = 0;
+	while (i < size)
+	{
+		if (p1[i] != p2[i])
+			return (p1[i] - p2[i]);
+		i++;
+	}
+	return (0);
 }
 
 void benchmark_print(stacks_s *stacks)

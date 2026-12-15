@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 15:54:00 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:02:21 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,24 +26,24 @@ int test_single_argv(char *str)
 // -1 Error 1 simple 2 medium 3 complex 4 bench
 int is_get_flag(char * str, stacks_s *stacks)
 {
-    if(ft_cmp(str, "--simple") == 0)
+    if(ft_memcmp(str, "--simple") == 0)
     {
         stacks->complexity = 1;
         return 1;
     }
-    if(ft_cmp(str, "--medium") == 0)
+    if(ft_memcmp(str, "--medium") == 0)
     {
         stacks->complexity = 2;
         return 3;
     }
-    if(ft_cmp(str, "--complex") == 0)
+    if(ft_memcmp(str, "--complex") == 0)
     {
         stacks->complexity = 1;
         return 1;
     }
-    if(ft_cmp(str, "--adaptive") == 0)
+    if(ft_memcmp(str, "--adaptive") == 0)
         return get_adaptive_complex();
-    if(ft_cmp(str, "--bench") == 0)
+    if(ft_memcmp(str, "--bench") == 0)
     {
         stacks->benchmode = 1;
         return 4;
@@ -61,7 +61,7 @@ int check_double(char **argv, int i)
     {
         if (argv[i] == basestr)
             return (-1);
-            i++;
+        i++;
     }
     return (0);
 }
@@ -108,10 +108,9 @@ int    parse(char **argv, stacks_s *stacks)
 
 
 }
-
-int   get_comp_funct(stacks_s stack)
+t_sort get_comp_funct(stacks_s * stack)
 {
-    switch(stack.complexity)
+    switch(stack->complexity)
     {
         case 0:
             return NULL;
@@ -171,21 +170,19 @@ int	main(int argc, char **argv)
 {
     int complexity;
 	stacks_s stacks;
-    void (*sort_funct)(stacks_s *);
-
+    t_sort sort_funct;
     if(argc == 1)
     {
-        return;
+        return 1;
     }
         //0 cest quand erreur ou pas ? dans main
-
-
-    init_var(&stacks);
 
     if(parse(argv, &stacks) == -1)
         return 0;
     
-    sort_funct = get_comp_funct(stacks);
+    init_var(&stacks);
+
+    sort_funct = get_comp_funct(&stacks);
     sort_funct(&stacks);
 
 	//PARSE ARGV

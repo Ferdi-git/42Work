@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 15:53:02 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:58:41 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include <stdlib.h>
 #include <unistd.h>
+
+typedef void (*t_sort)(stacks_s *);
 
 typedef struct info_stacks
 {
