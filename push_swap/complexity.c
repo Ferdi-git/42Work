@@ -40,17 +40,28 @@ int get_adaptive_conplex(stacks_s *sa)
     return (-1);
 }
 
-// int main(void)
-// {
-//     #include <stdio.h>
-//     static stacks_s sa;
-//     add_top_a(12, &sa);
-//     add_top_a(13, &sa);
-//     add_top_a(14, &sa);
-//     add_top_a(32, &sa);
-//     add_top_a(145, &sa);
-//     add_top_a(354, &sa);
-//     printf("%d\n", sa.size_a);
-//     printf("%d",ft_compute_disorder(&sa));
-//     return 0;
-// }
+int isint(char *str)
+{
+    int len;
+    int i;
+    int verif;
+
+    len = 0;
+    verif = 1;
+    i = 0;
+    if (str[i] == '-')
+    {
+        i++;
+    }
+    while (str[i])
+    {
+        if (str[i] < '0' || str[i] > '9')
+            verif = 0;
+        i++;
+    }
+}
+
+int isvalid(char *str)
+{
+
+}
