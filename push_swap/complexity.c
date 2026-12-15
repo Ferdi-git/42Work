@@ -42,26 +42,27 @@ int get_adaptive_complex(stacks_s *sa)
 
 int isint(char *str)
 {
-    int len;
-    int i;
-    int verif;
+    // int len;
+    // int i;
+    // int verif;
 
-    len = 0;
-    verif = 1;
-    i = 0;
-    if (str[i] == '-')
-    {
-        i++;
-    }
-    while (str[i])
-    {
-        if (str[i] < '0' || str[i] > '9')
-            verif = 0;
-        i++;
-    }
+    // //len = 0;
+    // verif = 1;
+    // i = 0;
+    // if (str[i] == '-')
+    // {
+    //     i++;
+    // }
+    // while (str[i])
+    // {
+    //     if (str[i] < '0' || str[i] > '9')
+    //         verif = 0;
+    //     i++;
+    // }
+    return (0);
 }
 
 int isvalid(char *str)
 {
-
+    return (0);
 }

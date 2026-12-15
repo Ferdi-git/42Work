@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:24:39 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 17:04:05 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:07:38 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	sa(stacks_s *stacks)
 	temp = stacks->stack_a[stacks->size_a - 1];
 	stacks->stack_a[stacks->size_a - 1] = stacks->stack_a[stacks->size_a - 2];
 	stacks->stack_a[stacks->size_a - 2] = temp;
-    print_action(stacks, "sa");
+    print_action(stacks, SA);
 }
 
 void	sb(stacks_s *stacks)
@@ -37,7 +37,7 @@ void	sb(stacks_s *stacks)
 	temp = stacks->stack_b[stacks->size_b - 1];
 	stacks->stack_b[stacks->size_b - 1] = stacks->stack_b[stacks->size_b - 2];
 	stacks->stack_b[stacks->size_b - 2] = temp;
-    print_action(stacks, "sb");
+    print_action(stacks, SB);
 
 }
 
@@ -53,7 +53,7 @@ void	ss(stacks_s *stacks)
 	temp = stacks->stack_b[stacks->size_b - 1];
 	stacks->stack_b[stacks->size_b - 1] = stacks->stack_b[stacks->size_b - 2];
 	stacks->stack_b[stacks->size_b - 2] = temp;
-    print_action(stacks, "ss");
+    print_action(stacks, SS);
 
 }
 
@@ -61,7 +61,7 @@ void	pb(stacks_s *stacks)
 {
 	add_top_b(stacks->stack_a[stacks->size_a - 1], stacks);
 	rem_top_a(stacks);
-    print_action(stacks, "pb");
+    print_action(stacks, PB);
 
 }
 
@@ -69,7 +69,7 @@ void	pa(stacks_s *stacks)
 {
 	add_top_a(stacks->stack_b[stacks->size_b - 1], stacks);
 	rem_top_b(stacks);
-    print_action(stacks, "pa");
+    print_action(stacks, PA);
 
 }
 
@@ -86,7 +86,7 @@ void	ra(stacks_s *stacks)
 		i--;
 	}
 	stacks->stack_a[0] = temp;
-    print_action(stacks, "ra");
+    print_action(stacks, RA);
 
 }
 
@@ -103,7 +103,7 @@ void	rb(stacks_s *stacks)
 		i--;
 	}
 	stacks->stack_b[0] = temp;
-    print_action(stacks, "rb");
+    print_action(stacks, RB);
 
 }
 
@@ -130,7 +130,7 @@ void	rr(stacks_s *stacks)
 		i--;
 	}
 	stacks->stack_b[0] = temp;
-    print_action(stacks, "rr");
+    print_action(stacks, RR);
 
 }
 
@@ -147,7 +147,7 @@ void	rra(stacks_s *stacks)
 		stack_index++;
 	}
 	stacks->stack_a[stack_index] = last;
-    print_action(stacks, "rra");
+    print_action(stacks, RRA);
 
 }
 
@@ -164,7 +164,7 @@ void	rrb(stacks_s *stacks)
 		stack_index++;
 	}
 	stacks->stack_b[stack_index] = last;
-    print_action(stacks, "rrb");
+    print_action(stacks, RRB);
 
 }
 
@@ -190,5 +190,5 @@ void	rrr(stacks_s *stacks)
 		stack_index++;
 	}
 	stacks->stack_b[stack_index] = last;
-    print_action(stacks, "rrr");
+    print_action(stacks, RRR);
 }
