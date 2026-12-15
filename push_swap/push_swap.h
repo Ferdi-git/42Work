@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 15:58:41 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:04:52 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,6 @@
 
 # include <stdlib.h>
 #include <unistd.h>
-
-typedef void (*t_sort)(stacks_s *);
 
 typedef struct info_stacks
 {
@@ -32,9 +30,15 @@ typedef struct info_stacks
 	char *nom_ops[11];
 }	stacks_s;
 
+typedef void (*t_sort)(stacks_s *);
+
 int	get_size(int *stack);
 int get_index_ops(char* str,stacks_s * stack);
 int	ft_printf(const char *types, ...);
+int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size);
+int get_adaptive_complex(stacks_s *sa);
+int ft_compute_disorder(stacks_s *sa);
+void benchmark_print(stacks_s *stacks);
 
 void	sa(stacks_s * stacks);
 void	sb(stacks_s * stacks);

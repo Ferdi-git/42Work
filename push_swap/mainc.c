@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:02:21 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:08:16 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,32 +18,27 @@ int Error()
     return (0);
 }
 
-int test_single_argv(char *str)
-{
-    
-}
-
 // -1 Error 1 simple 2 medium 3 complex 4 bench
 int is_get_flag(char * str, stacks_s *stacks)
 {
-    if(ft_memcmp(str, "--simple") == 0)
+    if(ft_memcmp(str, "--simple", 8) == 0)
     {
         stacks->complexity = 1;
         return 1;
     }
-    if(ft_memcmp(str, "--medium") == 0)
+    if(ft_memcmp(str, "--medium", 8)  == 0)
     {
         stacks->complexity = 2;
         return 3;
     }
-    if(ft_memcmp(str, "--complex") == 0)
+    if(ft_memcmp(str, "--complex", 8) == 0)
     {
         stacks->complexity = 1;
         return 1;
     }
-    if(ft_memcmp(str, "--adaptive") == 0)
-        return get_adaptive_complex();
-    if(ft_memcmp(str, "--bench") == 0)
+    if(ft_memcmp(str, "--adaptive", 10) == 0)
+        return get_adaptive_complex(&stacks);
+    if(ft_memcmp(str, "--bench", 8) == 0)
     {
         stacks->benchmode = 1;
         return 4;
@@ -110,17 +105,15 @@ int    parse(char **argv, stacks_s *stacks)
 }
 t_sort get_comp_funct(stacks_s * stack)
 {
-    switch(stack->complexity)
-    {
-        case 0:
-            return NULL;
-        case 1:
-            return ft_insertionsort;
-        case 2:
-            return NULL;
-        case 3:
-            return ft_radix_sort;
-    }
+    if(stack->complexity == 0)
+        return NULL;
+    if(stack->complexity == 1)
+        return ft_insertionsort;
+    if(stack->complexity == 2)
+        return NULL;
+    if(stack->complexity == 3)
+        return ft_radix_sort;
+    
     return ft_radix_sort;
 }
 
@@ -168,7 +161,6 @@ void init_var(stacks_s * stack)
 
 int	main(int argc, char **argv)
 {
-    int complexity;
 	stacks_s stacks;
     t_sort sort_funct;
     if(argc == 1)
@@ -185,14 +177,8 @@ int	main(int argc, char **argv)
     sort_funct = get_comp_funct(&stacks);
     sort_funct(&stacks);
 
-	//PARSE ARGV
-	//loop |
-	//     V
-
-	//DO ACTION
-
     if(stacks.benchmode == 1)
-        benchmark_print(stacks);
+        benchmark_print(&stacks);
         
 	return (0);
 }
