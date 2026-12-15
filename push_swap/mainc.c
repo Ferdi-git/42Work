@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:24:15 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:58:54 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,19 +119,6 @@ t_sort get_comp_funct(stacks_s * stack)
     return ft_radix_sort;
 }
 
-int get_index_ops(char* str,stacks_s * stack)
-{
-    int i;
-    i = 0;
-    while(stack->nom_ops[i])
-    {
-        if(stack->nom_ops[i] == str)
-            return i;
-        i++;
-    }
-    return -1;
-}
-
 void init_var(stacks_s * stack)
 {
     int i;
@@ -140,25 +127,14 @@ void init_var(stacks_s * stack)
 	stack->size_b = 0;
 	stack->complexity = 0;
 	stack->benchmode = 0;
-	stack->total_ops = 0;
+	stack->ops[TOTAL_OPS] = 0;
     stack->disorder = ft_compute_disorder(stack);
     i = 0;
-    while(stack->nb_ops[i])
+    while(stack->ops[i])
     {
-        stack->nb_ops[i] = 0;
+        stack->ops[i] = 0;
         i++;
     }
-	stack->nom_ops[0] = "sa";
-    stack->nom_ops[1] = "sb";
-    stack->nom_ops[2] = "ss";
-    stack->nom_ops[3] = "pa";
-    stack->nom_ops[4] = "pb";
-	stack->nom_ops[5] = "ra";
-	stack->nom_ops[6] = "rb";
-    stack->nom_ops[7] = "rr";
-    stack->nom_ops[8] = "rra";
-    stack->nom_ops[9] = "rrb";
-    stack->nom_ops[10] = "rrr";
 }
 
 int	main(int argc, char **argv)

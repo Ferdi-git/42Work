@@ -6,12 +6,24 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:23:00 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:00:16 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
+# define SA 0
+# define SB 1
+# define SS 2
+# define PA 3
+# define PB 4
+# define RA 5
+# define RB 6
+# define RR 7
+# define RRA 8
+# define RRB 9
+# define RRR 10
+# define TOTAL_OPS 11
 
 # include <stdlib.h>
 #include <unistd.h>
@@ -26,15 +38,11 @@ typedef struct info_stacks
 	int	complexity;
 	int	disorder;
 	int	benchmode;
-	int	total_ops;
-	int	nb_ops[11];
-	char *nom_ops[11];
+	char *ops[12];
 }	stacks_s;
 
 typedef void (*t_sort)(stacks_s *);
 
-int	get_size(int *stack);
-int get_index_ops(char* str,stacks_s * stack);
 int	ft_printf(const char *types, ...);
 int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size);
 int get_adaptive_complex(stacks_s *sa);
@@ -43,6 +51,7 @@ void benchmark_print(stacks_s *stacks);
 size_t	ft_strlen(const char *s);
 int		ft_putstr_fd(char *s, int fd);
 int		writenbr_base(unsigned long nbr, char *base);
+void	ft_putnbr_fd(long n, int fd)
 
 
 

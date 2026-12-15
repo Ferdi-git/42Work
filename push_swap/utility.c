@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:21:50 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:58:56 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,30 +50,6 @@ int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size)
 		i++;
 	}
 	return (0);
-}
-
-void benchmark_print(stacks_s *stacks)
-{
-	int	i;
-
-	i = 0;
-	ft_printf("[bench] disorder:  %i\n", stacks->disorder);
-	ft_printf("[bench] strategy:  %i\n", stacks->disorder);
-	ft_printf("[bench] total_ops:  %i\n", stacks->total_ops);
-	ft_printf("[bench]");
-	
-	while(i < 5)
-	{
-		ft_printf(" %s:  %i", stacks->nom_ops[i], stacks->nb_ops[i]);
-		i ++;
-	}
-
-	ft_printf("\n[bench]");
-	while(i < 11)
-	{
-		ft_printf(" %s:  %i", stacks->nom_ops[i], stacks->nb_ops[i]);
-		i ++;
-	}
 }
 
 int	ft_putstr_fd(char *s, int fd)
