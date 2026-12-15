@@ -40,7 +40,7 @@ int get_adaptive_complex(stacks_s *sa)
     return (-1);
 }
 
-int isint(char *str)
+int isint(/*char *str*/)
 {
     // int len;
     // int i;
