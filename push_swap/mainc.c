@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:58:54 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:05:40 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -154,6 +154,7 @@ int	main(int argc, char **argv)
 
     if(stacks.complexity == 4)
         stacks.complexity = get_adaptive_complex(&stacks);
+
     sort_funct = get_comp_funct(&stacks);
     sort_funct(&stacks);
 

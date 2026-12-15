@@ -6,11 +6,19 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:24:39 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 17:01:03 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:04:05 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void print_action(stacks_s *stacks,  int i)
+{
+	stacks->ops[TOTAL_OPS] ++;
+	stacks->ops[i] ++;
+	ft_putnbr_fd(i, 1);
+    ft_putstr_fd("\n", 1);
+}
 
 void	sa(stacks_s *stacks)
 {
@@ -183,12 +191,4 @@ void	rrr(stacks_s *stacks)
 	}
 	stacks->stack_b[stack_index] = last;
     print_action(stacks, "rrr");
-}
-
-static void print_action(stacks_s *stacks,  int i)
-{
-	stacks->ops[TOTAL_OPS] ++;
-	stacks->ops[i] ++;
-	ft_putnbr_fd(i, 1);
-    ft_putstr_fd("\n", 1);
 }
