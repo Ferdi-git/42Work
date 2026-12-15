@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 15:50:14 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:54:00 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,11 +98,11 @@ int    parse(char **argv, stacks_s *stacks)
     i = 0;
     while(argv[i])
     {
-        if(//isint))
-        {
-            *stacks->stack_a[c] = atoi(argv[i]);
+        // if(//isint))
+        // {
+            stacks->stack_a[c] = atoi(argv[i]);
             c++;
-        }
+        //}
         i++;
     }
 
@@ -173,13 +173,14 @@ int	main(int argc, char **argv)
 	stacks_s stacks;
     void (*sort_funct)(stacks_s *);
 
-    init_var(&stacks);
-
     if(argc == 1)
     {
         return;
     }
         //0 cest quand erreur ou pas ? dans main
+
+
+    init_var(&stacks);
 
     if(parse(argv, &stacks) == -1)
         return 0;
