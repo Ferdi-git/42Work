@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 17:00:16 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:03:12 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ void benchmark_print(stacks_s *stacks);
 size_t	ft_strlen(const char *s);
 int		ft_putstr_fd(char *s, int fd);
 int		writenbr_base(unsigned long nbr, char *base);
-void	ft_putnbr_fd(long n, int fd)
+void	ft_putnbr_fd(long n, int fd);
 
 
 
