@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/11 13:50:42 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:03:43 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,12 @@
 int get_adaptive_conplex()
 {
     //MAths go brrr find complexity bip boup
+
+    //comment choisir quel fonction 
+    // Low disorder: si c'est en dessous de 20(exclus)
+    //Medium disorder : si c'est entre 20 et 50(exclus)
+    //High disorder : si c'est au dessus de 50
+
     return (2);
 }
 
@@ -42,21 +48,42 @@ int search_complex_flag(char **argv)
     
     while(argv[i])
     {
-        if(ft_cmp(argv[i], "--simple") || ft_cmp(argv[i], "--medium") || ft_cmp(argv[i], "--complex") || ft_cmp(argv[i], "--adaptive"))
+        if(ft_cmp(argv[i], "--simple")  == 0|| ft_cmp(argv[i], "--medium")  == 0|| ft_cmp(argv[i], "--complex") == 0 || ft_cmp(argv[i], "--adaptive") == 0)
             r = -1;
         i++;
     }
     return (r);
 }
 
-void Error()
+int Error()
 {
     write(1, "Error\n", 6);
+    return (0);
 }
-// -1 Error 1 simple 2 medium 3 complex
-int    parse(char **argv, stacks_s stacks)
+
+int test_single_argv(char *str)
 {
     
+}
+
+
+// -1 Error 1 simple 2 medium 3 complex
+int    parse(char **argv, stacks_s *stacks)
+{
+    int i;
+    int count;
+
+    i = 1
+    count = 0;
+    while (argv[i])
+    {
+        if(test_single_argv(argv[i]) == -1)
+            return -1;
+        count ++;
+        i++
+    }
+
+    st
    //no dup 
    //only int
    //no diff  
@@ -71,9 +98,15 @@ int	main(int argc, char **argv)
     {
         return;
     }
-    complexity = search_complex_flag();
+    complexity = search_complex_flag(argv);
     if(complexity == -1)
         return (Error());
+        //0 cest quand erreur ou pas ? dans main
+
+    if(parse(argv, &stacks) == -1)
+        return 0;
+    
+)
     
 	//PARSE ARGV
 	//loop |
