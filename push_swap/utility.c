@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 15:59:56 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:10:49 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,22 +140,3 @@ void slide_to_b(stacks_s *stacks)
 	while(stacks->size_a != 0)
 		pb(stacks);
 }
-
-void	push_swap(int *stack_a)
-{
-	
-}
-
-// int	main(int argc, char *argv)
-// {
-// 	stacks_s stacks;
-
-// 	//PARSE ARGV
-	
-// 	//loop |
-// 	//     V
-// 	stacks.size_a = get_size(stacks.stack_a);
-// 	stacks.size_b = get_size(stacks.stack_b);
-// 	//DO ACTION 
-// 	return (0);
-// }
