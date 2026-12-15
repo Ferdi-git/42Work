@@ -24,16 +24,20 @@ int ft_compute_disorder(stacks_s *sa)
     return ((mistakes * 100)/total_pairs);
 }
 
-int get_adaptive_conplex()
+int get_adaptive_conplex(stacks_s *sa)
 {
-    //MAths go brrr find complexity bip boup
+    int comp;
 
-    //comment choisir quel fonction 
-    // Low disorder: si c'est en dessous de 20(exclus)
-    //Medium disorder : si c'est entre 20 et 50(exclus)
-    //High disorder : si c'est au dessus de 50
-
-    return (2);
+    comp = ft_compute_disorder(sa);
+    if (comp == 0)
+        return (0);
+    else if (comp < 20)
+        return (1);
+    else if (comp < 50)
+        return (2);
+    else if (comp >= 50)
+        return (3);
+    return (-1);
 }
 
 // int main(void)
