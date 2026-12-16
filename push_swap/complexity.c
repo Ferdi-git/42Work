@@ -42,29 +42,60 @@ int get_adaptive_complex(stacks_s *sa)
 
 int isint(char *str)
 {
-    (void)str;
-    // int len;
-    // int i;
-    // int verif;
+    int i;
+    int isnbr;
 
-    // //len = 0;
-    // verif = 1;
-    // i = 0;
-    // if (str[i] == '-')
-    // {
-    //     i++;
-    // }
-    // while (str[i])
-    // {
-    //     if (str[i] < '0' || str[i] > '9')
-    //         verif = 0;
-    //     i++;
-    // }
+    i = 0;
+    isnbr = 0;
+    if (str[i] == '-')
+    {
+        i++;
+    }
+    while (str[i])
+    {
+        if (str[i] < '0' || str[i] > '9')
+            return (0);
+        i++;
+        isnbr = 1;
+    }
+    if (isnbr == 1)
+        return (1);
     return (0);
 }
 
-int isvalid(char *str)
+int isintrange(char *str)
 {
-    (void)str;
-    return (0);
+    long	result;
+	long	limit;
+	int		sign;
+	int		i;
+
+	i = 0;
+	sign = 1;
+    if (str[i] == '-')
+    {
+        i++;
+        sign = -1;
+    }
+	limit = 2147483647;
+	result = 0;
+	while (str[i])
+	{
+        result = result * 10 + (str[i] - '0');
+        if (sign == 1 && result > limit)
+            return (0);
+        if (sign == -1 && result > limit + 1)
+            return (0);
+		i++;
+	}
+	return (1);
+}
+
+int isvalidint(char *str)
+{
+    if (isint(str) == 0)
+        return(0);
+    if (isintrange(str) == 0)
+        return (0);
+    return (1);
 }
