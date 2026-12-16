@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mainc.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 17:12:08 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:56:59 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,38 +18,58 @@ int Error()
     return (0);
 }
 
-// -1 Error 1 simple 2 medium 3 complex 4 bench
+// -1 = Error; 0 = set_complexity; 1 = bench
 int is_get_flag(char * str, stacks_s *stacks)
 {
     if(ft_memcmp(str, "--simple", 9) == 0)
     {
         stacks->complexity = 1;
-        return 1;
+        return 0;
     }
-    if(ft_memcmp(str, "--medium", 8)  == 0)
+    if(ft_memcmp(str, "--medium", 9)  == 0)
     {
         stacks->complexity = 2;
-        return 3;
+        return 0;
     }
-    if(ft_memcmp(str, "--complex", 8) == 0)
+    if(ft_memcmp(str, "--complex", 10) == 0)
     {
         stacks->complexity = 3;
-        return 1;
+        return 0;
     }
-    if(ft_memcmp(str, "--adaptive", 10) == 0)
+    if(ft_memcmp(str, "--adaptive", 11) == 0)
     {
         stacks->complexity = 4;
-        return 5;
+        return 0;
     }
     if(ft_memcmp(str, "--bench", 8) == 0)
     {
         stacks->benchmode = 1;
-        return 4;
+        return 1;
     }
     return -1;
 }
 
-int check_double(char **argv, int i)
+int check_stack_double(stacks_s *sa)
+{
+    int i;
+    int y;
+
+    i = 0;
+    while (i < sa->size_a)
+    {
+        y = i + 1;
+        while (y < sa->size_a)
+        {
+            if (sa->stack_a[i] == sa->stack_a[y])
+                return (-1);
+            y++;
+        }
+        i++;
+    }
+    return (0);
+}
+
+int check_arg_double(char **argv, int i)
 {
     char* basestr;
 
@@ -57,7 +77,7 @@ int check_double(char **argv, int i)
     i++;
     while(argv[i])
     {
-        if (argv[i] == basestr)
+        if (ft_memcmp(argv[i], basestr, ft_strlen(argv[i]) + 1) == 0)
             return (-1);
         i++;
     }
@@ -68,43 +88,46 @@ int check_double(char **argv, int i)
 int    parse(char **argv, stacks_s *stacks)
 {
     int i;
-    int c;
+    int count;
+    int complexity;
 
-    c = 0;
+    count = 0;
+    complexity = 0;
     i = 1;
     while(argv[i])
     {
-        c = stacks->complexity;
-        if(check_double(argv, i) == -1)
+        complexity = stacks->complexity;
+        if(check_arg_double(argv, i) == -1)
             return -1;        
-        if(stacks->benchmode == 1 && is_get_flag(argv[i], stacks) == 4)
+        if(stacks->benchmode == 1 && is_get_flag(argv[i], stacks) == 1)
             return -1;
-        if(c != 0 && is_get_flag(argv[i], stacks) != 0 && is_get_flag(argv[i], stacks) != 4)
+        if(complexity != 0 && is_get_flag(argv[i], stacks) == 0)
             return -1;
-        //if is int
-        //c+1;
-        if(/*!int && */ is_get_flag(argv[i], stacks) == -1)
+        if (isvalidint(argv[i]))
+            count++;
+        if(!isvalidint(argv[i]) && is_get_flag(argv[i], stacks) == -1)
             return -1;
-
         i++;
     }
-    stacks->size_a = c;
+    stacks->size_a = count;
 	stacks->size_b = 0;
-
-    
-    c = 0;
+    count = stacks->size_a - 1;
     i = 0;
     while(argv[i])
     {
-        // if(//isint))
-        // {
-            stacks->stack_a[c] = atoi(argv[i]);
-            c++;
-        //}
+        if(isvalidint(argv[i]))
+        {
+            stacks->stack_a[count] = ft_atoi(argv[i]);
+            count--;
+        }
         i++;
     }
+    if (check_stack_double(stacks) == -1)
+        return (-1);
+    stacks->disorder = ft_compute_disorder(stacks);
     return 0;
 }
+
 t_sort get_comp_funct(stacks_s * stack)
 {
     if(stack->complexity == 0)
@@ -112,7 +135,7 @@ t_sort get_comp_funct(stacks_s * stack)
     if(stack->complexity == 1)
         return ft_insertionsort;
     if(stack->complexity == 2)
-        return NULL;
+        return ft_radix_sort; //ATTENTION c'est que le temps de remplacer par medium sort 
     if(stack->complexity == 3)
         return ft_radix_sort;
     
@@ -128,7 +151,6 @@ void init_var(stacks_s * stack)
 	stack->complexity = 0;
 	stack->benchmode = 0;
 	stack->ops[TOTAL_OPS] = 0;
-    stack->disorder = ft_compute_disorder(stack);
     i = 0;
     while(stack->ops[i])
     {
@@ -145,19 +167,17 @@ int	main(int argc, char **argv)
     {
         return 1;
     }
-        //0 cest quand erreur ou pas ? dans main
+    //0 cest quand erreur ou pas ? dans main
 
+    init_var(&stacks);
     if(parse(argv, &stacks) == -1)
         return 0;
-    
-    init_var(&stacks);
-
-    if(stacks.complexity == 4)
+    if(stacks.complexity == 4 || stacks.complexity == 0)
         stacks.complexity = get_adaptive_complex(&stacks);
 
     sort_funct = get_comp_funct(&stacks);
-    sort_funct(&stacks);
-
+    if (sort_funct != NULL)
+        sort_funct(&stacks);
     if(stacks.benchmode == 1)
         benchmark_print(&stacks);
     return (0);

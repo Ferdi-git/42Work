@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 17:11:37 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:18:48 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ typedef struct info_stacks
 typedef void (*t_sort)(stacks_s *);
 
 int	ft_printf(const char *types, ...);
+int	ft_atoi(const char *arg);
 int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size);
 int get_adaptive_complex(stacks_s *sa);
 int ft_compute_disorder(stacks_s *sa);
@@ -53,7 +54,7 @@ int		ft_putstr_fd(char *s, int fd);
 int		writenbr_base(unsigned long nbr, char *base);
 void	ft_putnbr_fd(long n, int fd);
 
-
+int isvalidint(char *str);
 
 void	sa(stacks_s * stacks);
 void	sb(stacks_s * stacks);

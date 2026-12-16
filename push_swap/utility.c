@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utility.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:58:56 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:18:40 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,33 @@ int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size)
 		i++;
 	}
 	return (0);
+}
+
+int	ft_atoi(const char *arg)
+{
+	int				i;
+	unsigned int	nb;
+	int				negative;
+
+	i = 0;
+	negative = 0;
+	nb = 0;
+	while (arg[i] == ' ' || (arg[i] >= '\t' && arg[i] <= '\r'))
+		i++;
+	if (arg[i] == '-' || arg[i] == '+')
+	{
+		if (arg[i] == '-')
+			negative = 1;
+		i++;
+	}
+	while (arg[i] >= '0' && arg[i] <= '9')
+	{
+		nb = (nb * 10) + arg[i] - '0';
+		i++;
+	}
+	if (negative == 1)
+		nb = nb * (-1);
+	return (nb);
 }
 
 int	ft_putstr_fd(char *s, int fd)

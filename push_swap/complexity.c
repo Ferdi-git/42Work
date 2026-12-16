@@ -7,19 +7,23 @@ int ft_compute_disorder(stacks_s *sa)
     int i;
     int y;
 
-    i = 0;
+    i = sa->size_a - 1;
     y = 0;
-    while (i <= sa->size_a - 1)
+    mistakes = 0;
+    total_pairs = 0;
+    if (sa->size_a <= 1)
+        return (0);
+    while (i >= 0)
     {
-        y = i + 1;
-        while(y <= sa->size_a - 1)
+        y = i - 1;
+        while(y >= 0)
         {
             total_pairs++;
             if (sa->stack_a[i] > sa->stack_a[y])
                 mistakes++;
-            y++;
+            y--;
         }
-        i++;
+        i--;
     }
     return ((mistakes * 100)/total_pairs);
 }
