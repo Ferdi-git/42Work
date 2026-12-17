@@ -43,6 +43,41 @@ int is_get_flag(char * str, stacks_s *stacks)
     return -1;
 }
 
+void simplify_stack(stacks_s *sa)
+{
+    int i;
+    int j;
+    int count;
+    int *cpy_stck;
+
+    cpy_stck = malloc(sa->size_a * sizeof(int));
+    if (!cpy_stck)
+        return;
+
+    i = 0;
+    while (i < sa->size_a)
+    {
+        count = 0;
+        j = 0;
+        while (j < sa->size_a)
+        {
+            if (sa->stack_a[j] < sa->stack_a[i])
+                count++;
+            j++;
+        }
+        cpy_stck[i] = count;
+        i++;
+    }
+
+    i = 0;
+    while (i < sa->size_a)
+    {
+        sa->stack_a[i] = cpy_stck[i];
+        i++;
+    }
+    free(cpy_stck);
+}
+
 int check_stack_double(stacks_s *sa)
 {
     int i;
@@ -170,6 +205,7 @@ int	main(int argc, char **argv)
     if(stacks.complexity == 4 || stacks.complexity == 0)
         stacks.complexity = get_adaptive_complex(&stacks);
 
+    simplify_stack(&stacks);
     sort_funct = get_comp_funct(&stacks);
     stacks.disorder = ft_compute_disorder(&stacks, 10000);
     if (sort_funct != NULL)
