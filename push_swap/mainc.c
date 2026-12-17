@@ -6,17 +6,11 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/17 10:38:43 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:31:04 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int Error()
-{
-    write(1, "Error\n", 6);
-    return (0);
-}
 
 // -1 = Error; 0 = set_complexity; 1 = bench
 int is_get_flag(char * str, stacks_s *stacks)
