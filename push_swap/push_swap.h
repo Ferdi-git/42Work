@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/17 10:36:46 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:38:05 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ typedef struct info_stacks
 typedef void (*t_sort)(stacks_s *);
 
 int	ft_printf(const char *types, ...);
+int error(void);
 int	ft_atoi(const char *arg);
 int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size);
 int get_adaptive_complex(stacks_s *sa);
