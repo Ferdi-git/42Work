@@ -25,6 +25,8 @@ int ft_compute_disorder(stacks_s *sa)
         }
         i--;
     }
+    if (mistakes != 0 && (mistakes * 100)/total_pairs == 0)
+        return (1);
     return ((mistakes * 100)/total_pairs);
 }
 

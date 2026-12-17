@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/16 18:56:59 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/17 09:55:31 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,7 +130,7 @@ int    parse(char **argv, stacks_s *stacks)
 
 t_sort get_comp_funct(stacks_s * stack)
 {
-    if(stack->complexity == 0)
+    if(stack->complexity == 0 || stack->disorder == 0)
         return NULL;
     if(stack->complexity == 1)
         return ft_insertionsort;
