@@ -73,3 +73,11 @@ void	benchmark_print(stacks_s *stacks)
 	}
 	ft_putstr_fd("\n", 2);
 }
+
+char	*op_name(int i)
+{
+	static char	*names[TOTAL_OPS] = {"sa", "sb", "ss", "pa", "pb",
+		"ra", "rb", "rr", "rra", "rrb", "rrr"};
+
+	return (names[i]);
+}

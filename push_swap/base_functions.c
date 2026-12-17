@@ -16,7 +16,7 @@ static void print_action(stacks_s *stacks,  int i)
 {
 	stacks->ops[TOTAL_OPS] ++;
 	stacks->ops[i] ++;
-	ft_putnbr_fd(i, 1);
+	ft_putstr_fd(op_name(i), 1);
     ft_putstr_fd("\n", 1);
 }
 

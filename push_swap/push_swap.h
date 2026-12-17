@@ -53,6 +53,7 @@ size_t	ft_strlen(const char *s);
 int		ft_putstr_fd(char *s, int fd);
 int		writenbr_base(unsigned long nbr, char *base);
 void	ft_putnbr_fd(long n, int fd);
+char	*op_name(int i);
 
 int isvalidint(char *str);
 

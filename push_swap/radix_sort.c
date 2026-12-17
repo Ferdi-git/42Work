@@ -31,6 +31,8 @@ int	getnbdigit(stacks_s * stacks)
 			biggest = st_a[i];
 		i++;
 	}
+	if(biggest < 0)
+		biggest *=-1;
 	i = 0;
 	while (divisor <= biggest)
 	{
