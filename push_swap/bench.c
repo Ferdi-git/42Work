@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:56:43 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 17:00:27 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:42:44 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,14 @@ static void	print_disorder(int disorder)
 	ft_putstr_fd("%\n", 2);
 }
 
-static void	print_strategy(int complexity)
+static void	print_strategy(int complexity, int adaptative)
 {
 	ft_putstr_fd("[bench] strategy: ", 2);
-	if (complexity == 1)
+	if (adaptative == 1)
+		ft_putstr_fd("Adaptive / ", 2);
+	if (complexity == 0)
+		ft_putstr_fd("None (already sorted) / O(1)\n", 2);
+	else if (complexity == 1)
 		ft_putstr_fd("Simple / O(n^2)\n", 2);
 	else if (complexity == 2)
 		ft_putstr_fd("Medium / O(n*sqrt(n))\n", 2);
@@ -56,7 +60,7 @@ void	benchmark_print(stacks_s *stacks)
 	int			i;
 
 	print_disorder(stacks->disorder);
-	print_strategy(stacks->complexity);
+	print_strategy(stacks->complexity, stacks->adaptative);
 	ft_putstr_fd("[bench] total_ops: ", 2);
 	ft_putnbr_fd(stacks->ops[TOTAL_OPS], 2);
 	ft_putstr_fd("\n[bench]", 2);

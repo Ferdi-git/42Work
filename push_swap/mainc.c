@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/17 09:55:31 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:38:43 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,7 @@ int    parse(char **argv, stacks_s *stacks)
     }
     if (check_stack_double(stacks) == -1)
         return (-1);
-    stacks->disorder = ft_compute_disorder(stacks);
+    stacks->disorder = ft_compute_disorder(stacks,100);
     return 0;
 }
 
@@ -150,6 +150,7 @@ void init_var(stacks_s * stack)
 	stack->size_b = 0;
 	stack->complexity = 0;
 	stack->benchmode = 0;
+    stack->adaptative = 0;
 	stack->ops[TOTAL_OPS] = 0;
     i = 0;
     while(stack->ops[i])
@@ -176,6 +177,7 @@ int	main(int argc, char **argv)
         stacks.complexity = get_adaptive_complex(&stacks);
 
     sort_funct = get_comp_funct(&stacks);
+    stacks.disorder = ft_compute_disorder(&stacks, 10000);
     if (sort_funct != NULL)
         sort_funct(&stacks);
     if(stacks.benchmode == 1)

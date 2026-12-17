@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/16 18:18:48 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:36:46 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ typedef struct info_stacks
 	int	complexity;
 	int	disorder;
 	int	benchmode;
+	int	adaptative;
 	int ops[12];
 }	stacks_s;
 
@@ -47,7 +48,7 @@ int	ft_printf(const char *types, ...);
 int	ft_atoi(const char *arg);
 int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size);
 int get_adaptive_complex(stacks_s *sa);
-int ft_compute_disorder(stacks_s *sa);
+int ft_compute_disorder(stacks_s *sa, int mult);
 void benchmark_print(stacks_s *stacks);
 size_t	ft_strlen(const char *s);
 int		ft_putstr_fd(char *s, int fd);

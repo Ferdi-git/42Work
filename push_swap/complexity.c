@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-int ft_compute_disorder(stacks_s *sa)
+int ft_compute_disorder(stacks_s *sa, int mult)
 {
     int mistakes;
     int total_pairs;
@@ -25,16 +25,17 @@ int ft_compute_disorder(stacks_s *sa)
         }
         i--;
     }
-    if (mistakes != 0 && (mistakes * 100)/total_pairs == 0)
+    if (mistakes != 0 && (mistakes * mult)/total_pairs == 0)
         return (1);
-    return ((mistakes * 100)/total_pairs);
+    return ((mistakes * mult)/total_pairs);
 }
 
 int get_adaptive_complex(stacks_s *sa)
 {
     int comp;
 
-    comp = ft_compute_disorder(sa);
+    sa->adaptative =  1;
+    comp = ft_compute_disorder(sa, 100);
     if (comp == 0)
         return (0);
     else if (comp < 20)
