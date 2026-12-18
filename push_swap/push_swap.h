@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/18 12:02:51 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:57:54 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,6 @@ void	slide_to_a(stacks_s * stacks);
 
 void	ft_radix_sort(stacks_s * stacks);
 void	ft_insertionsort(stacks_s * sa);
-
+void chunk_sort(stacks_s *stack);
 
 #endif

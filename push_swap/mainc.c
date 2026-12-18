@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mainc.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/18 11:33:41 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:58:23 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,7 +166,7 @@ t_sort get_comp_funct(stacks_s * stack)
     if(stack->complexity == 1)
         return ft_insertionsort;
     if(stack->complexity == 2)
-        return ft_radix_sort; //ATTENTION c'est que le temps de remplacer par medium sort 
+        return chunk_sort;
     if(stack->complexity == 3)
         return ft_radix_sort;
     
