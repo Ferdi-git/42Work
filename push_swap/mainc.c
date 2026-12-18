@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/17 11:31:04 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:33:41 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,6 +161,8 @@ t_sort get_comp_funct(stacks_s * stack)
 {
     if(stack->complexity == 0 || stack->disorder == 0)
         return NULL;
+    if (stack->size_a <= 5)
+        return (simple);
     if(stack->complexity == 1)
         return ft_insertionsort;
     if(stack->complexity == 2)

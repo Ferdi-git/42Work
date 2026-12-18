@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/17 11:38:05 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:02:51 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int		ft_putstr_fd(char *s, int fd);
 int		writenbr_base(unsigned long nbr, char *base);
 void	ft_putnbr_fd(long n, int fd);
 char	*op_name(int i);
-
+void    simple(stacks_s *s);
 int isvalidint(char *str);
 
 void	sa(stacks_s * stacks);

@@ -9,7 +9,8 @@ SRCS	= mainc.c \
 		  complexity.c \
 		  insertion.c \
 		  radix_sort.c \
-		  utility.c
+		  utility.c \
+		  simple.c
 
 OBJS	= $(SRCS:.c=.o)
 
