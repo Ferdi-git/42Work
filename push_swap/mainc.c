@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mainc.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:50:08 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/18 12:58:23 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:53:07 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,10 @@ void simplify_stack(stacks_s *sa)
 
     cpy_stck = malloc(sa->size_a * sizeof(int));
     if (!cpy_stck)
+    {
+        error();
         return;
+    }
 
     i = 0;
     while (i < sa->size_a)
@@ -183,12 +186,12 @@ void init_var(stacks_s * stack)
 	stack->benchmode = 0;
     stack->adaptative = 0;
 	stack->ops[TOTAL_OPS] = 0;
-    i = 0;
-    while(stack->ops[i])
-    {
-        stack->ops[i] = 0;
-        i++;
-    }
+	i = 0;
+	while (i <= TOTAL_OPS)
+	{
+		stack->ops[i] = 0;
+		i++;
+	}
 }
 
 int	main(int argc, char **argv)
@@ -197,16 +200,15 @@ int	main(int argc, char **argv)
     t_sort sort_funct;
     if(argc == 1)
     {
-        return 1;
+        return (0);
     }
     //0 cest quand erreur ou pas ? dans main
 
     init_var(&stacks);
     if(parse(argv, &stacks) == -1)
-        return 0;
+        return error();
     if(stacks.complexity == 4 || stacks.complexity == 0)
         stacks.complexity = get_adaptive_complex(&stacks);
-
     simplify_stack(&stacks);
     sort_funct = get_comp_funct(&stacks);
     stacks.disorder = ft_compute_disorder(&stacks, 10000);
