@@ -6,7 +6,7 @@
 /*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/18 12:57:54 by fmourett         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:01:30 by fmourett         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@
 
 # include <stdlib.h>
 #include <unistd.h>
-#include <stdarg.h>
 
 typedef struct info_stacks
 {
