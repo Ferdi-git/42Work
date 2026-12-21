@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   insertion.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 16:38:39 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:58:53 by fmourett         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   insertion.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/07 16:38:39 by username         #+#    #+#              */
+/*   Updated: 2026/12/21 11:32:14 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_findsmallest(stacks_s * sa)
+void	ft_findsmallest(t_stacks *sa)
 {
 	int	small;
 	int	i;
@@ -31,7 +31,7 @@ void	ft_findsmallest(stacks_s * sa)
 		ra(sa);
 }
 
-void	ft_insertionsort(stacks_s * sa)
+void	ft_insertionsort(t_stacks *sa)
 {
 	while (sa->size_a != 0)
 	{

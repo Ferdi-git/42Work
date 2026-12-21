@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 13:27:46 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/18 13:35:39 by ltalpain         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/07 13:27:46 by username         #+#    #+#              */
+/*   Updated: 2026/12/21 11:30:42 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@
 # define TOTAL_OPS 11
 
 # include <stdlib.h>
-#include <unistd.h>
+# include <unistd.h>
 
 typedef struct info_stacks
 {
@@ -38,52 +38,51 @@ typedef struct info_stacks
 	int	disorder;
 	int	benchmode;
 	int	adaptative;
-	int ops[12];
-}	stacks_s;
+	int	ops[12];
+}	t_stacks;
 
-typedef void (*t_sort)(stacks_s *);
+typedef	void	(*t_sort)(t_stacks *);
 
-int	ft_printf(const char *types, ...);
-int error(void);
-int	ft_atoi(const char *arg);
-int	ft_memcmp(const void *pointer1, const void *pointer2, size_t size);
-int get_adaptive_complex(stacks_s *sa);
-int ft_compute_disorder(stacks_s *sa, int mult);
-void benchmark_print(stacks_s *stacks);
+int		ft_printf(const char *types, ...);
+int		error(void);
+int		ft_atoi(const char *arg);
+int		ft_memcmp(const void *pointer1, const void *pointer2, size_t size);
+int		get_adaptive_complex(t_stacks *sa);
+int		ft_compute_disorder(t_stacks *sa, int mult);
+void	benchmark_print(t_stacks *stacks);
 size_t	ft_strlen(const char *s);
 int		ft_putstr_fd(char *s, int fd);
 int		writenbr_base(unsigned long nbr, char *base);
 void	ft_putnbr_fd(long n, int fd);
 char	*op_name(int i);
-void    simple(stacks_s *s);
-int isvalidint(char *str);
+void	simple(t_stacks *s);
+int		isvalidint(char *str);
 
-void	sa(stacks_s * stacks);
-void	sb(stacks_s * stacks);
-void	ss(stacks_s * stacks);
-void	pa(stacks_s * stacks);
-void	pb(stacks_s * stacks);
-void	ra(stacks_s * stacks);
-void	rb(stacks_s * stacks);
-void	rr(stacks_s * stacks);
-void	rra(stacks_s * stacks);
-void	rrb(stacks_s * stacks);
-void	rrr(stacks_s * stacks);
+void	sa(t_stacks *stacks);
+void	sb(t_stacks *stacks);
+void	ss(t_stacks *stacks);
+void	pa(t_stacks *stacks);
+void	pb(t_stacks *stacks);
+void	ra(t_stacks *stacks);
+void	rb(t_stacks *stacks);
+void	rr(t_stacks *stacks);
+void	rra(t_stacks *stacks);
+void	rrb(t_stacks *stacks);
+void	rrr(t_stacks *stacks);
 
 int		get_size(int *stack);
-void	add_top_a(int value, stacks_s * stacks);
-void	add_top_b(int value, stacks_s * stacks);
-void	add_bot_a(int value, stacks_s * stacks);
-void	add_bot_b(int value, stacks_s * stacks);
-void	rem_top_a(stacks_s * stacks);
-void	rem_top_b(stacks_s * stacks);
-void	rem_bot_a(stacks_s * stacks);
-void	rem_bot_b(stacks_s * stacks);
-void	slide_to_a(stacks_s * stacks);
+void	add_top_a(int value, t_stacks *stacks);
+void	add_top_b(int value, t_stacks *stacks);
+void	add_bot_a(int value, t_stacks *stacks);
+void	add_bot_b(int value, t_stacks *stacks);
+void	rem_top_a(t_stacks *stacks);
+void	rem_top_b(t_stacks *stacks);
+void	rem_bot_a(t_stacks *stacks);
+void	rem_bot_b(t_stacks *stacks);
+void	slide_to_a(t_stacks *stacks);
 
-
-void	ft_radix_sort(stacks_s * stacks);
-void	ft_insertionsort(stacks_s * sa);
-void chunk_sort(stacks_s *stack);
+void	ft_radix_sort(t_stacks *stacks);
+void	ft_insertionsort(t_stacks *sa);
+void	chunk_sort(t_stacks *stack);
 
 #endif

@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   radix_sort.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: fmourett <fmourett@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 16:32:34 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/15 16:58:55 by fmourett         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   radix_sort.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/07 16:32:34 by username         #+#    #+#              */
+/*   Updated: 2026/12/21 11:32:35 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	getnbdigit(stacks_s * stacks)
+int	getnbdigit(t_stacks *stacks)
 {
 	int	*st_a;
 	int	size;
@@ -31,8 +31,8 @@ int	getnbdigit(stacks_s * stacks)
 			biggest = st_a[i];
 		i++;
 	}
-	if(biggest < 0)
-		biggest *=-1;
+	if (biggest < 0)
+		biggest *= -1;
 	i = 0;
 	while (divisor <= biggest)
 	{
@@ -57,7 +57,7 @@ int	get_digit(int nb, int conv_digit)
 	return ((nb / divisor) % 2);
 }
 
-void	radix_single_sort(stacks_s * stacks, int conv_digit)
+void	radix_single_sort(t_stacks *stacks, int conv_digit)
 {
 	int	*st_a;
 	int	i;
@@ -81,7 +81,7 @@ void	radix_single_sort(stacks_s * stacks, int conv_digit)
 	slide_to_a(stacks);
 }
 
-void	ft_radix_sort(stacks_s * stacks)
+void	ft_radix_sort(t_stacks *stacks)
 {
 	int	nb_digit;
 	int	i;

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   utility.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 11:12:44 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/16 18:18:40 by ltalpain         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   utility.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/07 11:12:44 by username         #+#    #+#              */
+/*   Updated: 2026/12/21 11:32:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,65 +81,65 @@ int	ft_atoi(const char *arg)
 
 int	ft_putstr_fd(char *s, int fd)
 {
-	return write(fd, s, ft_strlen(s));
+	return (write(fd, s, ft_strlen(s)));
 }
 
-
-void add_top_a(int value, stacks_s *stacks)
+void	add_top_a(int value, t_stacks *stacks)
 {
 	stacks->stack_a[stacks->size_a] = value;
 	stacks->size_a++;
 }
 
-void add_top_b(int value, stacks_s *stacks)
+void	add_top_b(int value, t_stacks *stacks)
 {
 	stacks->stack_b[stacks->size_b] = value;
 	stacks->size_b++;
 }
-void add_bot_a(int value, stacks_s *stacks)
+
+void	add_bot_a(int value, t_stacks *stacks)
 {
 	add_top_a(value, stacks);
 	ra(stacks);
 }
 
-void add_bot_b(int value, stacks_s *stacks)
+void	add_bot_b(int value, t_stacks *stacks)
 {
 	add_top_b(value, stacks);
 	rb(stacks);
 }
 
-void rem_top_a(stacks_s *stacks)
+void	rem_top_a(t_stacks *stacks)
 {
 	stacks->stack_a[stacks->size_a - 1] = 0;
 	stacks->size_a--;
 }
 
-void rem_top_b(stacks_s *stacks)
+void	rem_top_b(t_stacks *stacks)
 {
 	stacks->stack_b[stacks->size_b - 1] = 0;
 	stacks->size_b--;
 }
 
-void rem_bot_a(stacks_s *stacks)
+void	rem_bot_a(t_stacks *stacks)
 {
 	stacks->stack_a[0] = 0;
 	rra(stacks);
 }
 
-void rem_bot_b(stacks_s *stacks)
+void	rem_bot_b(t_stacks *stacks)
 {
 	stacks->stack_b[0] = 0;
 	rrb(stacks);
 }
 
-void slide_to_a(stacks_s *stacks)
+void	slide_to_a(t_stacks *stacks)
 {
-	while(stacks->size_b != 0)
+	while (stacks->size_b != 0)
 		pa(stacks);
 }
 
-void slide_to_b(stacks_s *stacks)
+void	slide_to_b(t_stacks *stacks)
 {
-	while(stacks->size_a != 0)
+	while (stacks->size_a != 0)
 		pb(stacks);
 }

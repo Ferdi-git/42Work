@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   bench.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/15 16:56:43 by fmourett          #+#    #+#             */
-/*   Updated: 2026/12/17 10:42:44 by ltalpain         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   bench.c                                           :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/15 16:56:43 by username         #+#    #+#              */
+/*   Updated: 2026/12/21 11:31:33 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,11 +53,14 @@ static void	print_strategy(int complexity, int adaptative)
 		ft_putstr_fd("Complex / O(n log n)\n", 2);
 }
 
-void	benchmark_print(stacks_s *stacks)
+void	benchmark_print(t_stacks *stacks)
 {
-	static char	*names[TOTAL_OPS] = {"sa", "sb", "ss", "pa", "pb",
-		"ra", "rb", "rr", "rra", "rrb", "rrr"};
-	int			i;
+	static char	*names[TOTAL_OPS] =
+	{
+		"sa", "sb", "ss", "pa", "pb",
+		"ra", "rb", "rr", "rra", "rrb", "rrr"
+	};
+	int	i;
 
 	print_disorder(stacks->disorder);
 	print_strategy(stacks->complexity, stacks->adaptative);
@@ -80,8 +83,10 @@ void	benchmark_print(stacks_s *stacks)
 
 char	*op_name(int i)
 {
-	static char	*names[TOTAL_OPS] = {"sa", "sb", "ss", "pa", "pb",
-		"ra", "rb", "rr", "rra", "rrb", "rrr"};
-
+	static char	*names[TOTAL_OPS] =
+	{
+		"sa", "sb", "ss", "pa", "pb",
+		"ra", "rb", "rr", "rra", "rrb", "rrr"
+	};
 	return (names[i]);
 }
